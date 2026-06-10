@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wendy Beauty - Catálogo de Servicios</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #c5a059;
+            --primary-light: #f7e7e4;
+            --bg-color: #fdfbf7;
+            --text-dark: #2c2c2c;
+            --text-light: #6e6e6e;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(197, 160, 89, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Encabezado Principal */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, var(--primary-light) 0%, rgba(253, 251, 247, 0) 100%);
+        }
+
+        .logo-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .logo-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .header-decor {
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin: 0 auto 20px;
+        }
+
+        .header-desc {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navegación de Categorías */
+        .categories-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background-color: rgba(253, 251, 247, 0.95);
+            padding: 10px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+
+        .category-btn {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            -webkit-appearance: none;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
+        }
+
+        /* Secciones de Catálogo */
+        .catalog-section {
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+            font-weight: 600;
+        }
+
+        /* Acordeón Nativo HTML5 (Blindado para iOS) */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        details.service-item {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(197, 160, 89, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        details.service-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(197, 160, 89, 0.2);
+        }
+
+        /* Reseteo y estilos del Summary (Cabecera) */
+        summary.service-header {
+            padding: 22px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            list-style: none; /* Quita viñeta en Chrome/Safari modernos */
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+            touch-action: manipulation; /* Evita que iOS asuma que es un scroll */
+        }
+
+        /* Ocultar la flechita nativa por defecto de Safari/iOS */
+        summary.service-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .service-info {
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        .service-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .service-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .price-badge-cup {
+            background-color: rgba(110, 110, 110, 0.06);
+            color: #4a4a4a;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .price-badge-usd {
+            background-color: rgba(197, 160, 89, 0.1);
+            color: #9e7d3b;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .price-valuation {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        /* Icono + Animación de estado abierto */
+        .icon-toggle {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .icon-toggle::before, .icon-toggle::after {
+            content: '';
+            position: absolute;
+            background-color: var(--primary-color);
+        }
+
+        .icon-toggle::before { top: 9px; left: 0; width: 20px; height: 2px; }
+        .icon-toggle::after { top: 0; left: 9px; width: 2px; height: 20px; }
+
+        /* Cambios visuales cuando el acordeón está ABIERTO */
+        details[open] .service-name { color: var(--primary-color); }
+        details[open] .icon-toggle { transform: rotate(135deg); }
+        
+        details[open] .service-content {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Contenido del acordeón */
+        .service-content {
+            background-color: rgba(247, 231, 228, 0.15);
+            padding: 0 25px 25px 25px;
+            border-top: 1px solid rgba(197, 160, 89, 0.05);
+        }
+
+        .service-description {
+            color: var(--text-light);
+            font-size: 0.92rem;
+            padding-top: 15px;
+        }
+
+        .service-details-list {
+            margin-top: 10px;
+            list-style: none;
+        }
+
+        .service-details-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 5px;
+            font-size: 0.88rem;
+        }
+
+        .service-details-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(197, 160, 89, 0.15);
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        footer p { margin-bottom: 8px; }
+        .footer-highlight { color: var(--primary-color); font-weight: 500; }
+
+        @media (max-width: 600px) {
+            .logo-title { font-size: 2.2rem; }
+            summary.service-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .service-info { padding-right: 0; }
+            .service-price { align-self: flex-end; }
+            .icon-toggle { display: none; }
+            .category-btn { padding: 8px 15px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-title">Wendy Beauty</h1>
+        <p class="logo-subtitle">Estética & Micropigmentación</p>
+        <div class="header-decor"></div>
+        <p class="header-desc">Realza tu belleza natural con servicios exclusivos de alta calidad y atención completamente personalizada.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Navegación por Categorías (Aquí sí usamos JS porque comprobamos que sí funciona en tu iPhone) -->
+        <nav class="categories-nav">
+            <button class="category-btn active" onclick="filterCategory('all', this)">Todos</button>
+            <button class="category-btn" onclick="filterCategory('micropigmentacion', this)">Micropigmentación</button>
+            <button class="category-btn" onclick="filterCategory('facial', this)">Estética Facial</button>
+            <button class="category-btn" onclick="filterCategory('mirada', this)">Cejas & Pestañas</button>
+            <button class="category-btn" onclick="filterCategory('corporal', this)">Corporal & Capilar</button>
+        </nav>
+
+        <!-- CATEGORÍA: MICROPIGMENTACIÓN -->
+        <section class="catalog-section" data-category="micropigmentacion">
+            <h2 class="section-title">Micropigmentación</h2>
+            <div class="services-list">
+                
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Micropigmentación de Cejas</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$30 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Técnica avanzada de maquillaje semipermanente que permite diseñar, rellenar y dar una forma perfecta a tus cejas. Ideal para corregir asimetrías o zonas despobladas con un acabado natural.
+                            <ul class="service-details-list">
+                                <li>Duración prolongada.</li>
+                                <li>Diseño personalizado según morfología del rostro.</li>
+                                <li>Pigmentos de alta calidad médica.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Micropigmentación de Labios</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$40 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Procedimiento diseñado para definir el contorno labial, corregir asimetrías y aportar un favorecedor toque de color uniforme. Devuelve la vitalidad y un aspecto saludable.
+                            <ul class="service-details-list">
+                                <li>Efecto de labios perfectamente maquillados o naturales.</li>
+                                <li>Disimula pequeñas cicatrices o imperfecciones.</li>
+                                <li>Resultados elegantes y duraderos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: ESTÉTICA FACIAL AVANZADA -->
+        <section class="catalog-section" data-category="facial">
+            <h2 class="section-title">Estética Facial Avanzada</h2>
+            <div class="services-list">
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Relleno de Labios con Ácido Hialurónico</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$150 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento premium de hidratación y voluminización labial. Aumenta el volumen de forma armónica, perfila los bordes y redefine el arco de Cupido de manera sutil.
+                            <ul class="service-details-list">
+                                <li>Aporte inmediato de volumen y definición.</li>
+                                <li>Hidratación extrema desde las capas profundas.</li>
+                                <li>Procedimiento seguro con materiales biocompatibles.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Microneedling con Activos + Limpieza Facial + BB Glow</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$15 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento integral de renovación cutánea. Estimula la producción de colágeno, incluye limpieza y la técnica BB Glow para un efecto de base semipermanente ("piel de porcelana").
+                            <ul class="service-details-list">
+                                <li>Difumina manchas, imperfecciones y líneas de expresión.</li>
+                                <li>Unifica el tono y aporta luminosidad al instante.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Microneedling con PDRN de Salmón + Ácido Hialurónico + Limpieza de Cutis</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$15 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento celular regenerativo. Combina limpieza profunda con PDRN (potente regenerador del ADN del salmón) y ácido hialurónico. Ideal para pieles maduras o marcas de acné.
+                            <ul class="service-details-list">
+                                <li>Reparación profunda del tejido y regeneración celular.</li>
+                                <li>Máxima hidratación y elasticidad.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Alta Frecuencia Facial y Capilar</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$2500 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Terapia con electrodos de vidrio. A nivel facial combate el acné y oxigena la piel. A nivel capilar activa la circulación fortaleciendo el folículo y frenando la caída.
+                            <ul class="service-details-list">
+                                <li>Acción antiséptica y descongestionante.</li>
+                                <li>Promueve la regeneración capilar y celular.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Limpieza Profunda de Cutis</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$3500 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento esencial para mantener la salud del rostro. Eliminación minuciosa de impurezas, extracción de puntos negros, exfoliación y aplicación de mascarillas hidratantes.
+                            <ul class="service-details-list">
+                                <li>Libera los poros de toxinas.</li>
+                                <li>Piel inmediatamente más suave y oxigenada.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">PlasmaPen (Verrugas u Ojos de Pescado)</h3>
+                        </div>
+                        <div class="service-price"><span class="price-valuation">Valoración previa</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Procedimiento preciso con energía basada en plasma para la eliminación y cauterización de imperfecciones cutáneas benignas.
+                            <ul class="service-details-list">
+                                <li>Eliminación rápida y eficaz.</li>
+                                <li>Cicatrización rápida.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: CEJAS Y PESTAÑAS (MIRADA) -->
+        <section class="catalog-section" data-category="mirada">
+            <h2 class="section-title">Cejas & Pestañas (Mirada)</h2>
+            <div class="services-list">
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Depilación de Cejas y Bozo</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$500 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Servicio de depilación estética detallada. Incluye el perfilado y diseño personalizado de cejas junto con la eliminación del vello en el bozo.
+                            <ul class="service-details-list">
+                                <li>Definición de mirada limpia y cuidada.</li>
+                                <li>Técnicas suaves para minimizar la irritación.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Tinte con Henna</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$500 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Coloración natural y temporal de cejas con henna orgánica. Aporta color al vello y genera un sombreado sutil en la piel para un aspecto tupido.
+                            <ul class="service-details-list">
+                                <li>Ingredientes de origen natural.</li>
+                                <li>Efecto sombreado súper favorecedor.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Laminado de Cejas</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$200 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento semipermanente para direccionar, alisar y fijar de manera ordenada el vello de las cejas. Efecto visual de cejas peinadas, densas y estilizadas.
+                            <ul class="service-details-list">
+                                <li>Efecto "cejas pobladas" al instante.</li>
+                                <li>Fácil mantenimiento diario.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Lifting de Pestañas</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$2500 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Estira, eleva y curva tus pestañas naturales desde la raíz. Alternativa perfecta a las extensiones, logrando un efecto de mayor longitud y apertura de la mirada.
+                            <ul class="service-details-list">
+                                <li>Abre y realza la mirada de forma natural.</li>
+                                <li>Procedimiento cómodo y duradero (4-6 semanas).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: CUIDADO CORPORAL Y ESPECIALES -->
+        <section class="catalog-section" data-category="corporal">
+            <h2 class="section-title">Especiales, Corporal & Capilar</h2>
+            <div class="services-list">
+                
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Tratamiento Capilar Anti Caída</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$10 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento intensivo para combatir la pérdida de cabello. Combina el poder oxigenante de la alta frecuencia con microneedling para facilitar la penetración profunda de activadores capilares.
+                            <ul class="service-details-list">
+                                <li>Frena la caída y fortalece el folículo piloso.</li>
+                                <li>Estimula la circulación sanguínea del cuero cabelludo.</li>
+                                <li>Promueve el crecimiento de cabello nuevo, sano y fuerte.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Hidratación de Labios + Exfoliación</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$5 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento express de renovación labial. Incluye una delicada exfoliación seguida de una mascarilla de ultra-hidratación profunda.
+                            <ul class="service-details-list">
+                                <li>Elimina la resequedad y cueritos sueltos.</li>
+                                <li>Labios visiblemente más suaves y jugosos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Combo: Hidratación de Labios y Ojeras + Corrección</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$10 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Ritual completo para refrescar el rostro. Combina exfoliación de labios con hidratación del contorno de ojos y una sutil corrección estética mediante pigmentos.
+                            <ul class="service-details-list">
+                                <li>Disminuye la apariencia de mirada cansada.</li>
+                                <li>Efecto revitalizante inmediato.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Limpieza Profunda en Espalda</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-cup">$4000 CUP</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Tratamiento purificante que incluye limpieza, exfoliación profunda y extracción de impurezas en la espalda para lucir una piel sana y libre de imperfecciones.
+                            <ul class="service-details-list">
+                                <li>Reduce y previene brotes corporales.</li>
+                                <li>Brinda una agradable sensación de frescura.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="service-item">
+                    <summary class="service-header">
+                        <div class="service-info">
+                            <h3 class="service-name">Masajes Corporales con Velas Medicinales</h3>
+                        </div>
+                        <div class="service-price"><span class="price-badge-usd">$10 USD</span></div>
+                        <div class="icon-toggle"></div>
+                    </summary>
+                    <div class="service-content">
+                        <div class="service-description">
+                            Experiencia multisensorial utilizando cera tibia de velas de masaje enriquecidas con aceites esenciales. Potencia la relajación y alivia tensiones.
+                            <ul class="service-details-list">
+                                <li>Alivio profundo del estrés y la tensión muscular.</li>
+                                <li>Nutrición intensa para la piel.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span class="footer-highlight">Wendy Beauty</span>. Todos los derechos reservados.</p>
+        <p>Precios expresados en <span class="footer-highlight">USD / CUP</span> según el servicio.</p>
+        <p>✨ Agenda tu cita previa y regálate el cuidado que mereces ✨</p>
+    </footer>
+
+    <script>
+        // Este JS ahora SOLO se encarga de filtrar las categorías de arriba.
+        function filterCategory(categoria, botonPresionado) {
+            var botones = document.querySelectorAll('.category-btn');
+            for (var i = 0; i < botones.length; i++) {
+                botones[i].classList.remove('active');
+            }
+            botonPresionado.classList.add('active');
+
+            var secciones = document.querySelectorAll('.catalog-section');
+            for (var j = 0; j < secciones.length; j++) {
+                var seccion = secciones[j];
+                if (categoria === 'all' || seccion.getAttribute('data-category') === categoria) {
+                    seccion.style.display = 'block';
+                } else {
+                    seccion.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
